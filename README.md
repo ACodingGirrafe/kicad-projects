@@ -1,4 +1,4 @@
-# kicad-projects
+# kicad-project-portfolio
 
 My KiCad PCB projects. Each one lives in its own folder under `projects/` and is self-contained:
 its custom symbols, footprints and 3D models sit in that project's `lib/` folder, so cloning
