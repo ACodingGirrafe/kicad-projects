@@ -29,3 +29,6 @@ desktop.ini
 
 # Fab outputs (Gerbers, BOM, reports, zips) ARE committed on purpose,
 # in each project's outputs/ folder.
+
+# ---- KiCad 9+ local history (its own internal git repo) ----
+.history/
