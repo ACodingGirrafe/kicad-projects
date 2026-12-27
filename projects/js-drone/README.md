@@ -15,7 +15,7 @@ Flight controller schematic and PCB for a small brushed-motor quadcopter.
 - [x] Power: battery, USB, OR-ing diodes, regulator, power LED
 - [x] USB data: CC resistors, ESD protection, D+/D− to PA11/PA12
 - [x] STM32 power pins and decoupling
-- [ ] Crystal (25 MHz) and load capacitors
+- [x] Crystal (25 MHz, YXC X322525MOB4SI) and 15 pF load capacitors
 - [ ] BOOT0 and reset
 - [ ] SWD debug header
 - [ ] IMU
