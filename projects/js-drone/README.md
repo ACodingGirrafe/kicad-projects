@@ -20,14 +20,16 @@ Flight controller schematic and PCB for a small brushed-motor quadcopter.
 - [x] SWD debug header (SWDIO, SWCLK, NRST)
 - [x] IMU: MPU-6050 on I2C1 (PB6 SCL, PB7 SDA), INT on PB5
 - [x] Motor drivers ×4 on TIM3 (M1–M4 = PA6, PA7, PB0, PB1)
-- [ ] Receiver UART, test points, mounting holes
+- [x] Receiver UART on USART1 (PA9 TX, PA10 RX), 3.3 V, solder pads
+- [x] Battery voltage sense (10k/10k divider to PA0) and status LED (PC13, active low)
+- [x] Test points (+BATT, +3V3, GND, VBUS, I2C) and 4× M2 mounting holes
 - [ ] ERC clean, then PCB layout
 
 ### Schematic sheets
 
 The schematic uses KiCad 10 top-level sheets:
 
-- `js_drone_fc_rev_a.kicad_sch`: Main (power, STM32, crystal, buttons)
+- `js_drone_fc_rev_a.kicad_sch`: Main (power, STM32, crystal, buttons, receiver, battery sense, status LED, test points)
 - `usb-c.kicad_sch`: USB-C connector, CC resistors, ESD protection
 - `misc.kicad_sch`: IMU
 - `motor_channel.kicad_sch`: the four motor channels and the SWD header
@@ -36,7 +38,7 @@ The schematic uses KiCad 10 top-level sheets:
 
 SVG exports of each sheet, in `outputs/schematic/` (click a sheet to open it full size). Re-export them after schematic changes.
 
-**Main:** power, STM32, crystal, buttons
+**Main:** power, STM32, crystal, buttons, receiver, battery sense, status LED, test points
 
 [![Main sheet](outputs/schematic/1-main.svg)](outputs/schematic/1-main.svg)
 
