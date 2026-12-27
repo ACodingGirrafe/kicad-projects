@@ -649,7 +649,7 @@
     "meta": {
       "version": 1
     },
-    "page_layout_descr_file": "",
+    "page_layout_descr_file": "IMU",
     "plot_directory": "",
     "reuse_designators": true,
     "subpart_first_id": 65,
@@ -657,17 +657,44 @@
     "top_level_sheets": [
       {
         "filename": "js_drone_fc_rev_a.kicad_sch",
-        "name": "Root",
+        "name": "Main",
         "uuid": "ab96d973-b99b-421c-bdd6-f2bc78ac1cb4"
+      },
+      {
+        "filename": "misc.kicad_sch",
+        "name": "IMU",
+        "uuid": "8ad60c0d-c850-4d06-9ad7-ef8f71ecccc4"
+      },
+      {
+        "filename": "usb-c.kicad_sch",
+        "name": "USB-C",
+        "uuid": "463a396a-e38f-403a-8033-6962f60e06b4"
+      },
+      {
+        "filename": "motor_channel.kicad_sch",
+        "name": "Motor Channel",
+        "uuid": "7bee74f3-9900-4a0f-acb4-53eaf1d8f7f7"
       }
     ],
-    "used_designators": "U1-5,P1,#FLG1-5,R1-5,J1-9,Y1-3,Q1-2,D1-4,C1-11,SW1-2,#PWR1-23,CW1",
+    "used_designators": "U1-6,P1,#FLG1-5,R1-16,J1-11,Y1-3,Q1-4,D1-7,C1-21,SW1-3,#PWR1-45,CW1",
     "variants": []
   },
   "sheets": [
     [
       "ab96d973-b99b-421c-bdd6-f2bc78ac1cb4",
-      "Root"
+      "Main"
+    ],
+    [
+      "8ad60c0d-c850-4d06-9ad7-ef8f71ecccc4",
+      "IMU"
+    ],
+    [
+      "463a396a-e38f-403a-8033-6962f60e06b4",
+      "USB-C"
+    ],
+    [
+      "7bee74f3-9900-4a0f-acb4-53eaf1d8f7f7",
+      "Motor Channel"
     ]
   ],
   "text_variables": {},

@@ -16,12 +16,41 @@ Flight controller schematic and PCB for a small brushed-motor quadcopter.
 - [x] USB data: CC resistors, ESD protection, D+/D− to PA11/PA12
 - [x] STM32 power pins and decoupling
 - [x] Crystal (25 MHz, YXC X322525MOB4SI) and 15 pF load capacitors
-- [ ] BOOT0 and reset
-- [ ] SWD debug header
-- [ ] IMU
-- [ ] Motor drivers ×4
+- [x] BOOT0 and reset buttons (BOOT0 pull-down, NRST filter cap)
+- [x] SWD debug header (SWDIO, SWCLK, NRST)
+- [x] IMU: MPU-6050 on I2C1 (PB6 SCL, PB7 SDA), INT on PB5
+- [x] Motor drivers ×4 on TIM3 (M1–M4 = PA6, PA7, PB0, PB1)
 - [ ] Receiver UART, test points, mounting holes
 - [ ] ERC clean, then PCB layout
+
+### Schematic sheets
+
+The schematic uses KiCad 10 top-level sheets:
+
+- `js_drone_fc_rev_a.kicad_sch`: Main (power, STM32, crystal, buttons)
+- `usb-c.kicad_sch`: USB-C connector, CC resistors, ESD protection
+- `misc.kicad_sch`: IMU
+- `motor_channel.kicad_sch`: the four motor channels and the SWD header
+
+### Schematic images
+
+SVG exports of each sheet, in `outputs/schematic/` (click a sheet to open it full size). Re-export them after schematic changes.
+
+**Main:** power, STM32, crystal, buttons
+
+[![Main sheet](outputs/schematic/1-main.svg)](outputs/schematic/1-main.svg)
+
+**USB-C**
+
+[![USB-C sheet](outputs/schematic/2-usb-c.svg)](outputs/schematic/2-usb-c.svg)
+
+**IMU**
+
+[![IMU sheet](outputs/schematic/3-imu.svg)](outputs/schematic/3-imu.svg)
+
+**Motor channels and SWD**
+
+[![Motor channels sheet](outputs/schematic/4-motors-swd.svg)](outputs/schematic/4-motors-swd.svg)
 
 Custom footprints are in `lib/JS_Drone.pretty`, registered with a `${KIPRJMOD}` path.
 
