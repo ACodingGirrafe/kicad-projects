@@ -9,7 +9,7 @@ A flight controller for a small quadcopter with brushed motors and a 1S LiPo bat
 | **Board** | `js_drone_fc_rev_a`, rev A, 42 × 42 mm, 2 layers, 1.6 mm FR4 |
 | **Status** | Designed, routed and ready to order; not yet built or tested |
 | **MCU** | STM32F411CEU6 (Cortex-M4F, up to 100 MHz) with a 25 MHz crystal |
-| **IMU** | LSM6DSV16X, 3-axis gyro and 3-axis accelerometer, on I2C (address 0x6A) |
+| **IMU** | MPU-6050, 3-axis gyro and 3-axis accelerometer, on I2C |
 | **Motors** | 4 × 8520 brushed coreless |
 | **Battery** | 1S LiPo (3.0–4.2 V), JST-PH 2.0 mm connector |
 | **USB** | USB-C, for flashing and serial |
@@ -25,13 +25,13 @@ A flight controller for a small quadcopter with brushed motors and a 1S LiPo bat
                         ├─► 3.3 V regulator ──► STM32F411 ┤
 USB-C ─────► Schottky ──┘                        ▲  ▲  ▲  └─► status LED
                                                  │  │  │
-                             LSM6DSV16X (I2C) ───┘  │  └─── battery voltage (ADC)
+                               MPU-6050 (I2C) ───┘  │  └─── battery voltage (ADC)
                                receiver (UART) ─────┘
 ```
 
 The controller repeats one loop while flying:
 
-1. Read rotation rate and acceleration from the LSM6DSV16X. Its interrupt pin signals when a new sample is ready.
+1. Read rotation rate and acceleration from the MPU-6050. Its interrupt pin signals when a new sample is ready.
 2. Read the pilot's stick commands from the receiver over the UART.
 3. Compare the drone's actual motion with what the pilot asked for, and work out a correction for each axis.
 4. Mix the corrections into four motor speeds and update the four PWM outputs.
@@ -92,7 +92,7 @@ An ST-Link or similar probe on the SWD header can flash and debug without the bu
 | Part | Used for | Why this one |
 |---|---|---|
 | STM32F411CEU6 | Main processor | Hardware floating point for the control loop, built-in USB and a USB bootloader, enough timers, and good Rust support |
-| LSM6DSV16X | Motion sensing | Current ST gyro and accelerometer. Replaced the MPU-6050, which is obsolete and cost over five times as much at JLCPCB (December 2026) |
+| MPU-6050 | Motion sensing | Gyro and accelerometer in one very well documented part |
 | AO3400A × 4 | Motor switches | Turns on fully from a 3.3 V signal, with low resistance |
 | SS14 × 4 | Motor flyback diodes | Absorb the voltage spike each time a motor switches off |
 | AP2112K-3.3 | 3.3 V supply | Low dropout, needed to get 3.3 V from a single cell; 600 mA |
@@ -100,7 +100,7 @@ An ST-Link or similar probe on the SWD header can flash and debug without the bu
 | USBLC6-2SC6 | USB protection | Protects the data lines from static |
 | YXC X322525MOB4SI | 25 MHz crystal | Accurate clock, which USB requires |
 
-The board uses 56 parts in 23 different types. The full list is in the [bill of materials](outputs/fab/js_drone_fc_rev_a_bom.csv).
+The board uses 58 parts in 25 different types. The full list is in the [bill of materials](outputs/fab/js_drone_fc_rev_a_bom.csv).
 
 ## Design decisions
 
@@ -129,6 +129,7 @@ The board uses 56 parts in 23 different types. The full list is in the [bill of 
 - **Battery connector current.** JST-PH contacts are rated for about 2 A, and four 8520 motors at full throttle can draw several times that. It suits bench tests and gentle flying. For hard flying, solder the battery leads directly or change the connector in rev B.
 - **Low battery.** The input diode and regulator each drop some voltage, so the 3.3 V rail starts to sag as the cell gets low. Land at about 3.5 V.
 - **No reverse-polarity protection** on the battery input.
+- **Obsolete IMU.** The MPU-6050 is discontinued and costs about $20 at JLCPCB (December 2026). It stays in rev A because the newer sensors checked can't use JLCPCB's Economic assembly, and their Standard assembly needs a board of at least 70 × 70 mm. A finished layout with the LSM6DSV16X is in the Git history (commit `04f910c`) as a starting point for rev B.
 - **No barometer, GPS or flight log memory.** The board stabilises the drone but can't hold altitude or position.
 
 ## Manufacturing
@@ -146,7 +147,7 @@ Everything needed to order is in [`outputs/fab/`](outputs/fab/):
 
 Order settings: 2 layers, 42 × 42 mm, 1.6 mm, 1 oz copper, any solder mask colour. The tightest features are 0.2 mm tracks, 0.15 mm gaps and 0.3 mm drilled holes, which standard board services handle.
 
-For JLCPCB assembly, choose top side and upload the two `jlcpcb` files. D1 is ordered as a B5819W, which has the same 40 V, 1 A rating as the SS14 in the schematic and fits its SOD-123 footprint. Check the placement preview before paying.
+For JLCPCB assembly, choose Economic and top side, then upload the two `jlcpcb` files. J2 and Y1 may start unticked because JLCPCB rates them difficult to place; tick them by hand. D1 is ordered as a B5819W, which has the same 40 V, 1 A rating as the SS14 in the schematic and fits its SOD-123 footprint. Check the placement preview before paying.
 
 ## Schematic
 
@@ -179,7 +180,7 @@ The schematic uses KiCad 10 top-level sheets, so open the `.kicad_pro` file rath
 - [ ] Rust firmware
 - [ ] First flight
 
-Custom footprints are in `lib/JS_Drone.pretty` and the LSM6DSV16X symbol is in `lib/JS_Drone.kicad_sym`, both registered with `${KIPRJMOD}` paths.
+Custom footprints are in `lib/JS_Drone.pretty`, registered with a `${KIPRJMOD}` path.
 
 ## Older design
 
