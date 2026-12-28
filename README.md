@@ -9,7 +9,7 @@ the repo and opening the `.kicad_pro` just works.
 | Project | Status | Description |
 |---|---|---|
 | [swing-pod](projects/swing-pod/) | v1.0, fab files ready | Badminton swing-tracker pod: XIAO ESP32-S3 + LSM6DSV16X IMU, 36 × 28 mm |
-| [js-drone](projects/js-drone/) | Schematic in progress | STM32F411 flight controller for a 1S brushed-motor quadcopter |
+| [js-drone](projects/js-drone/) | Rev A, fab files ready | STM32F411 flight controller for a 1S brushed-motor quadcopter, 42 × 42 mm |
 | [atfd](projects/atfd/) | Not started | A Tamagotchi for Daniela |
 
 ## Layout
