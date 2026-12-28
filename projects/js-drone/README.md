@@ -134,20 +134,25 @@ The board uses 58 parts in 25 different types. The full list is in the [bill of 
 
 ## Manufacturing
 
-Everything needed to order is in [`outputs/fab/`](outputs/fab/):
+To order from JLCPCB, upload the three files in [`outputs/jlcpcb-order/`](outputs/jlcpcb-order/), in this order:
 
 | File | For |
 |---|---|
-| `js_drone_fc_rev_a_gerbers.zip` | Board fabrication: Gerbers and drill files |
+| `1-gerbers.zip` | Board fabrication: Gerbers and drill files (works with any board maker) |
+| `2-bom.csv` | Assembly: parts list with JLCPCB part numbers |
+| `3-cpl.csv` | Assembly: positions, with rotations corrected for JLCPCB's parts library |
+
+Reference files, not for the JLCPCB order, are in [`outputs/fab/`](outputs/fab/):
+
+| File | For |
+|---|---|
 | `js_drone_fc_rev_a_bom.csv` | Parts list |
 | `js_drone_fc_rev_a_positions.csv` | Pick-and-place positions, with KiCad's rotations |
-| `js_drone_fc_rev_a_jlcpcb_bom.csv` | JLCPCB assembly: parts list with their part numbers |
-| `js_drone_fc_rev_a_jlcpcb_cpl.csv` | JLCPCB assembly: positions, with rotations corrected for their parts library |
 | `drc_report.txt` | Final design rule check |
 
 Order settings: 2 layers, 42 × 42 mm, 1.6 mm, 1 oz copper, any solder mask colour. The tightest features are 0.2 mm tracks, 0.15 mm gaps and 0.3 mm drilled holes, which standard board services handle.
 
-For JLCPCB assembly, choose Economic and top side, then upload the two `jlcpcb` files. J2 and Y1 may start unticked because JLCPCB rates them difficult to place; tick them by hand. D1 is ordered as a B5819W, which has the same 40 V, 1 A rating as the SS14 in the schematic and fits its SOD-123 footprint. Check the placement preview before paying.
+For JLCPCB assembly, choose Economic and top side, then upload `2-bom.csv` and `3-cpl.csv`. J2 and Y1 may start unticked because JLCPCB rates them difficult to place; tick them by hand. D1 is ordered as a B5819W, which has the same 40 V, 1 A rating as the SS14 in the schematic and fits its SOD-123 footprint. Check the placement preview before paying.
 
 ## Schematic
 
